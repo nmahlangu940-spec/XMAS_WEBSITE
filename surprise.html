@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Christmas Surprise for {{ recipient }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+  <main class="container">
+    <div class="top-label">✨ SPECIAL DELIVERY • RECIPIENT CONFIRMED ✨</div>
+    <h1>Merry Christmas, {{ recipient }}!</h1>
+    <p class="intro">Santa found you. And it looks like he brought something special.</p>
+    <section class="panel gift-panel" id="giftBox">
+      <div class="gift-emoji">🎁</div>
+      <h2>One very important delivery</h2>
+      <p class="panel-copy">A little Christmas surprise, prepared especially for you.</p>
+      <button id="openGift" type="button">Open your present</button>
+    </section>
+    <section class="panel surprise hidden" id="surprise">
+      <div class="gift-emoji">🎄</div>
+      <h2>Surprise!</h2>
+      <p class="message">{{ message }}</p>
+      <p class="sender">With Christmas cheer,<br><strong>{{ sender }}</strong></p>
+      <div class="fun-section">
+        <h3>Santa's Official Report 📋</h3>
+        <p>After a very serious investigation, Santa has reached this conclusion:</p>
+        <div class="report">
+          <p>✔ Officially deserves happiness</p>
+          <p>✔ Approved for unlimited Christmas joy</p>
+          <p>✔ Has excellent human-being credentials</p>
+          <p>✔ Must accept this gift immediately</p>
+        </div>
+        <button id="funButton" type="button">Read your Christmas fortune 🔮</button>
+        <p id="fortune" class="fortune" aria-live="polite"></p>
+      </div>
+    </section>
+    <footer>Made especially for you ❤️<br><small>Christmas delivery number #{{ visit_number }}</small></footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
